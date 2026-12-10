@@ -92,4 +92,7 @@ class Partie:
         
     def determiner_gagnant(self):
         # Logique pour déterminer le gagnant de la partie
+
+
+print("Bienvenue dans le jeu de cartes !")
       
