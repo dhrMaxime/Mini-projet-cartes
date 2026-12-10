@@ -23,7 +23,6 @@
 #Aucune interface graphique n'est demandée.
 
 import random
-import time
 
 class Carte:
     def __init__(self, couleur, valeur):
@@ -46,14 +45,12 @@ class Joueur:
 
     def tirer_carte(self, jeu_de_cartes):
         # Logique pour tirer une carte du jeu de cartes
-        if jeu_de_cartes.cartes:
-            self.carte_tiree = jeu_de_cartes.cartes.pop()
+        
         
         
     def afficher_carte_tiree(self):
         # Logique pour afficher la carte tirée par le joueur
-        if self.carte_tiree:
-            self.carte_tiree.afficher_carte()
+       
 
 class JeuDeCartes:
     def __init__(self):
@@ -61,9 +58,7 @@ class JeuDeCartes:
 
     def generer_paquet(self):
         # Logique pour générer un paquet de 52 cartes
-        couleurs = ['Coeur', 'Carreau', 'Trèfle', 'Pique']
-        valeurs = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'Valet', 'Dame', 'Roi', 'As']
-        return [Carte(couleur, valeur) for couleur in couleurs for valeur in valeurs]
+       
 
     def melanger_cartes(self):
         # Logique pour mélanger les cartes
@@ -91,26 +86,10 @@ class Partie:
     def gerer_egalite(self):
         # Logique pour gérer les situations d'égalité
         print("Égalité ! Les joueurs tirent une nouvelle carte.")
-        self.joueur1.tirer_carte(self.jeu_de_cartes)
-        self.joueur2.tirer_carte(self.jeu_de_cartes)
-        if carte1 := self.joueur1.carte_tiree and carte2 := self.joueur2.carte_tiree:
-            if carte1.comparer_carte(carte2):
-                return self.joueur1
-            elif carte2.comparer_carte(carte1):
-                return self.joueur2
-            else:
-                return None  # Nouvelle égalité
+       
         
 
         
     def determiner_gagnant(self):
         # Logique pour déterminer le gagnant de la partie
-        if self.joueur1.carte_tiree and self.joueur2.carte_tiree:
-            if self.joueur1.carte_tiree.comparer_carte(self.joueur2.carte_tiree):
-                return self.joueur1
-            elif self.joueur2.carte_tiree.comparer_carte(self.joueur1.carte_tiree):
-                return self.joueur2
-            else:
-                return None  # Égalité
-        
-
+      
