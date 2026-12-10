@@ -46,11 +46,14 @@ class Joueur:
 
     def tirer_carte(self, jeu_de_cartes):
         # Logique pour tirer une carte du jeu de cartes
+        if jeu_de_cartes.cartes:
+            self.carte_tiree = jeu_de_cartes.cartes.pop()
         
-
+        
     def afficher_carte_tiree(self):
         # Logique pour afficher la carte tirée par le joueur
-        
+        if self.carte_tiree:
+            self.carte_tiree.afficher_carte()
 
 class JeuDeCartes:
     def __init__(self):
