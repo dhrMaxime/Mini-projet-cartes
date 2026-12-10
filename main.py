@@ -31,13 +31,13 @@ class Carte:
         self.valeur = valeur
 
     def afficher_carte(self):
-        # Logique pour afficher la carte
+        # Logique pour afficher la carte 
+        print(f"{self.valeur} de {self.couleur}")
         
-        pass
 
     def comparer_carte(self, autre_carte):
         # Logique pour comparer deux cartes
-        pass
+        return self.valeur > autre_carte.valeur
 
 class Joueur:
     def __init__(self, nom, carte_tiree=None):
@@ -46,11 +46,11 @@ class Joueur:
 
     def tirer_carte(self, jeu_de_cartes):
         # Logique pour tirer une carte du jeu de cartes
-        pass
+        
 
     def afficher_carte_tiree(self):
         # Logique pour afficher la carte tirée par le joueur
-        pass
+        
 
 class JeuDeCartes:
     def __init__(self):
@@ -58,15 +58,17 @@ class JeuDeCartes:
 
     def generer_paquet(self):
         # Logique pour générer un paquet de 52 cartes
-        pass
+        
 
     def melanger_cartes(self):
         # Logique pour mélanger les cartes
-        pass
+        random.shuffle(self.cartes)
+        
 
     def distribuer_carte(self, joueur):
         # Logique pour distribuer une carte à un joueur
-        pass
+        if self.cartes:
+            joueur.carte_tiree = self.cartes.pop()
 
 class Partie:
     def __init__(self, joueur1, joueur2):
@@ -76,15 +78,16 @@ class Partie:
 
     def jouer_tour(self):
         # Logique pour jouer un tour et déterminer le gagnant
-        pass
+
     
     def gerer_egalite(self):
         # Logique pour gérer les situations d'égalité
-        pass
+
+        
 
     def determiner_gagnant(self):
         # Logique pour déterminer le gagnant de la partie
-        pass
+        
 
 
 print("Bienvenue dans le jeu de cartes !")
