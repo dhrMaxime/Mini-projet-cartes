@@ -85,3 +85,4 @@ class Partie:
         pass
 
 
+print("Bienvenue dans le jeu de cartes !")
