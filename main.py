@@ -86,3 +86,4 @@ class Partie:
 
 
 print("Bienvenue dans le jeu de cartes !")
+print("Veuillez entrer le nom du joueur 1 :")
