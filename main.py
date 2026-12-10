@@ -61,7 +61,9 @@ class JeuDeCartes:
 
     def generer_paquet(self):
         # Logique pour générer un paquet de 52 cartes
-        
+        couleurs = ['Coeur', 'Carreau', 'Trèfle', 'Pique']
+        valeurs = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'Valet', 'Dame', 'Roi', 'As']
+        return [Carte(couleur, valeur) for couleur in couleurs for valeur in valeurs]
 
     def melanger_cartes(self):
         # Logique pour mélanger les cartes
@@ -72,6 +74,7 @@ class JeuDeCartes:
         # Logique pour distribuer une carte à un joueur
         if self.cartes:
             joueur.carte_tiree = self.cartes.pop()
+        
 
 class Partie:
     def __init__(self, joueur1, joueur2):
