@@ -22,6 +22,8 @@
 
 #Aucune interface graphique n'est demandée.
 
+import random
+import time
 
 class Carte:
     def __init__(self, couleur, valeur):
