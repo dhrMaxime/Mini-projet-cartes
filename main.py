@@ -84,17 +84,33 @@ class Partie:
 
     def jouer_tour(self):
         # Logique pour jouer un tour et déterminer le gagnant
+        self.joueur1.tirer_carte(self.jeu_de_cartes)
+        self.joueur2.tirer_carte(self.jeu_de_cartes)
 
     
     def gerer_egalite(self):
         # Logique pour gérer les situations d'égalité
-
+        print("Égalité ! Les joueurs tirent une nouvelle carte.")
+        self.joueur1.tirer_carte(self.jeu_de_cartes)
+        self.joueur2.tirer_carte(self.jeu_de_cartes)
+        if carte1 := self.joueur1.carte_tiree and carte2 := self.joueur2.carte_tiree:
+            if carte1.comparer_carte(carte2):
+                return self.joueur1
+            elif carte2.comparer_carte(carte1):
+                return self.joueur2
+            else:
+                return None  # Nouvelle égalité
         
 
+        
     def determiner_gagnant(self):
         # Logique pour déterminer le gagnant de la partie
+        if self.joueur1.carte_tiree and self.joueur2.carte_tiree:
+            if self.joueur1.carte_tiree.comparer_carte(self.joueur2.carte_tiree):
+                return self.joueur1
+            elif self.joueur2.carte_tiree.comparer_carte(self.joueur1.carte_tiree):
+                return self.joueur2
+            else:
+                return None  # Égalité
         
 
-
-print("Bienvenue dans le jeu de cartes !")
-print("Veuillez entrer le nom du joueur 1 :")
