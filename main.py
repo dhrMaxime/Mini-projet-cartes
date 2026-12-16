@@ -72,7 +72,7 @@ class Joueur:
         return None
 
     def ajouter_carte(self, carte):
-        if carte in not None:
+        if carte is not None:
             self.paquet_cartes.append(carte)
     
     def ajouter_pli(self, cartes):
@@ -90,3 +90,78 @@ class Joueur:
 
     def nombre_cartes(self):
         return len(self.paquet_cartes)
+
+
+class Partie:
+    def __init__(self, nom_joueur1, nom_joueur2):
+        self.joueur1 = Joueur(nom_joueur1)
+        self.joueur2 = Joueur(nom_joueur2)
+        self.jeu = JeuDeCartes()
+        self.tapis = []
+        self.nombre_tours = 0
+
+    def commencemant_partie(self):
+        print("=== DEBUT DE LA PARTIE ===")
+        self.jeu.melanger_cartes()
+        self.jeu.distribuer_cartes_joueurs(self.joueur1, self.joueur2)
+        print(f"Distribution terminée : {self.joueur1.nom} ({self.joueur1.nombre_cartes()} cartes) vs "
+              f"{self.joueur2.nom} ({self.joueur2.nombre_cartes()} cartes).\n")
+
+        while self.joueur1.a_des_cartes() and self.joueur2.a_des_cartes() and self.nombre_tours < 1000:
+            self.joueur_tour()
+
+        self.derterminer_gagnant()
+
+    def jouer_tour(self):
+        self.nombre_tours += 1
+        self.tapis = []
+        print(f"=== Tour {self.nombre_tours} ===")
+
+        egalité = True
+        while egalité:
+            if not self.joueur1.a_des_cartes() or not self.joueur2.a_des_cartes():
+                print("Un joueur n'a plus assez de cartes pour départager l'égalité dans ce tour.")
+                if self.joueur1.a_des_cartes():
+                    self.joueur1.ajouter_cartes(self.tapis)
+                else:
+                    self.joueur2.ajouter_cartes(self.tapis)
+                self.tapis = []
+                break
+
+            carte1 = self.joueur1.tirer_carte()
+            carte2 = self.joueur2.tirer_carte()
+            self.tapis.append(carte1)
+            self.tapis.append(carte2)
+
+            self.joueur1.afficher_carte_tiree()
+            self.joueur2.afficher_carte_tiree()
+
+            resultat = carte1.comparer_carte(carte2)
+
+            if resultat == 1:
+                print(f"-> {self.joueur1.nom} remporte le pli ({len(self.tapis)} cartes) !")
+                self.joueur1.ajouter_cartes(self.tapis)
+                egalite = False
+            elif resultat == -1:
+                print(f"-> {self.joueur2.nom} remporte le pli ({len(self.tapis)} cartes) !")
+                self.joueur2.ajouter_cartes(self.tapis)
+                egalite = False
+            else:
+                print("-> ÉGALITÉ ! Bataille : chaque joueur retire une carte...")
+
+        
+        print(f"Score : {self.joueur1.nom} = {self.joueur1.nombre_cartes()} | "
+              f"{self.joueur2.nom} = {self.joueur2.nombre_cartes()}\n")
+
+    def derterminer_gagnant(self):
+        print("=== FIN DE LA PARTIE ===")
+        total_cartes = self.joueur1.nombre_cartes() + self.joueur2.nombre_cartes()
+        print(f"Vérification du total des cartes : {total_cartes} cartes ( / 52).")
+
+        if self.joueur1.nombre_cartes() > self.joueur2.nombre_cartes():
+            print(f"Le gagnant est {self.joueur1.nom} en {self.nombre_tours} tours !")
+        elif self.joueur2.nombre_cartes() > self.joueur1.nombre_cartes():
+            print(f"Le gagnant est {self.joueur2.nom} en {self.nombre_tours} tours !")  
+        else:
+            print("Match nul ! Limite de tours atteinte ou égalité parfaite.")
+
