@@ -118,8 +118,8 @@ class Partie:
         self.tapis = []
         print(f"=== Tour {self.nombre_tours} ===")
 
-        egalité = True
-        while egalité:
+        egalite = True
+        while egalite:
             if not self.joueur1.a_des_cartes() or not self.joueur2.a_des_cartes():
                 print("Un joueur n'a plus assez de cartes pour départager l'égalité dans ce tour.")
                 if self.joueur1.a_des_cartes():
