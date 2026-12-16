@@ -63,12 +63,24 @@ class Joueur:
     def __init__(self, nom):
         self.nom = nom
         self.paquet_cartes = []
+        self.tas_gagnee = []
         self.cartes_tiree = None
 
+    def recycler_tas(self):
+        if len(self.tas_gagne) > 0:
+            print(f"{self.nom} n'a plus de cartes en main : il mélange son tas gagné ({len(self.tas_gagne)} cartes) !")
+            random.shuffle(self.tas_gagne)
+            self.paquet_cartes = self.tas_gagne
+            self.tas_gagne = []
+
     def tirer_carte(self):
+        if len(self.paquet_cartes) == 0:
+            self.recycler_tas()
+        
         if len(self.paquet_cartes) > 0:
             self.cartes_tiree = self.paquet_cartes.pop(0)
             return self.cartes_tiree
+        
         self.cartes_tiree = None
         return None
 
@@ -78,7 +90,8 @@ class Joueur:
     
     def ajouter_pli(self, liste_cartes):
         for carte in liste_cartes:
-            self.ajouter_carte(carte)
+            if carte is not None:
+                self.tas_gagne.append(carte)    
 
     def afficher_carte_tiree(self):
         if self.cartes_tiree is not None:
@@ -87,10 +100,10 @@ class Joueur:
             print(f"{self.nom} n'a plus de carte à jouer.")
 
     def a_des_cartes(self):
-        return len(self.paquet_cartes) > 0
+        return self.nombre_carte() > 0
 
     def nombre_cartes(self):
-        return len(self.paquet_cartes)
+        return len(self.paquet_cartes) + len(self.tas_gagne)
 
 
 class Partie:
@@ -151,8 +164,10 @@ class Partie:
                 print("-> ÉGALITÉ ! Bataille : chaque joueur retire une carte...")
 
         
-        print(f"Score : {self.joueur1.nom} = {self.joueur1.nombre_cartes()} | "
-              f"{self.joueur2.nom} = {self.joueur2.nombre_cartes()}\n")
+    print(f"Score : {self.joueur1.nom} = {self.joueur1.nombre_cartes()} "
+            f"(main: {len(self.joueur1.paquet_cartes)}, tas: {len(self.joueur1.tas_gagne)}) | "
+            f"{self.joueur2.nom} = {self.joueur2.nombre_cartes()} "
+            f"(main: {len(self.joueur2.paquet_cartes)}, tas: {len(self.joueur2.tas_gagne)})\n")
 
     def determiner_gagnant(self):
         print("=== FIN DE LA PARTIE ===")
