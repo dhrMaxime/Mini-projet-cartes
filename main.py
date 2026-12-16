@@ -100,7 +100,7 @@ class Joueur:
             print(f"{self.nom} n'a plus de carte à jouer.")
 
     def a_des_cartes(self):
-        return self.nombre_carte() > 0
+        return self.nombre_cartes() > 0
 
     def nombre_cartes(self):
         return len(self.paquet_cartes) + len(self.tas_gagne)
@@ -121,7 +121,7 @@ class Partie:
         print(f"Distribution terminée : {self.joueur1.nom} ({self.joueur1.nombre_cartes()} cartes) vs "
               f"{self.joueur2.nom} ({self.joueur2.nombre_cartes()} cartes).\n")
 
-        while self.joueur1.a_des_cartes() and self.joueur2.a_des_cartes() and self.nombre_tours < 1000:
+        while self.joueur1.a_des_cartes() and self.joueur2.a_des_cartes():
             self.jouer_tour()
 
         self.determiner_gagnant()
@@ -177,8 +177,7 @@ class Partie:
             print(f"Le gagnant est {self.joueur1.nom} en {self.nombre_tours} tours !")
         elif self.joueur2.nombre_cartes() > self.joueur1.nombre_cartes():
             print(f"Le gagnant est {self.joueur2.nom} en {self.nombre_tours} tours !")  
-        else:
-            print("Match nul ! Limite de tours atteinte ou égalité parfaite.")
+        
 
 
 
