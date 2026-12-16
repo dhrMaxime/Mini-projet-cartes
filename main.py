@@ -63,7 +63,7 @@ class Joueur:
     def __init__(self, nom):
         self.nom = nom
         self.paquet_cartes = []
-        self.tas_gagnee = []
+        self.tas_gagne = []
         self.cartes_tiree = None
 
     def recycler_tas(self):
