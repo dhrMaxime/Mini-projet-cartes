@@ -141,11 +141,11 @@ class Partie:
 
             if resultat == 1:
                 print(f"-> {self.joueur1.nom} remporte le pli ({len(self.tapis)} cartes) !")
-                self.joueur1.ajouter_cartes(self.tapis)
+                self.joueur1.ajouter_pli(self.tapis)
                 egalite = False
             elif resultat == -1:
                 print(f"-> {self.joueur2.nom} remporte le pli ({len(self.tapis)} cartes) !")
-                self.joueur2.ajouter_cartes(self.tapis)
+                self.joueur2.ajouter_pli(self.tapis)
                 egalite = False
             else:
                 print("-> ÉGALITÉ ! Bataille : chaque joueur retire une carte...")
