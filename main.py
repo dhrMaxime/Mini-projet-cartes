@@ -163,8 +163,7 @@ class Partie:
             else:
                 print("-> ÉGALITÉ ! Bataille : chaque joueur retire une carte...")
 
-        
-    print(f"Score : {self.joueur1.nom} = {self.joueur1.nombre_cartes()} "
+        print(f"Score : {self.joueur1.nom} = {self.joueur1.nombre_cartes()} "
             f"(main: {len(self.joueur1.paquet_cartes)}, tas: {len(self.joueur1.tas_gagne)}) | "
             f"{self.joueur2.nom} = {self.joueur2.nombre_cartes()} "
             f"(main: {len(self.joueur2.paquet_cartes)}, tas: {len(self.joueur2.tas_gagne)})\n")
