@@ -54,7 +54,7 @@ class JeuDeCartes:
 
     def distribuer_cartes_joueurs(self, joueur1, joueur2):
         while len(self.cartes) > 0:
-            jouer1.ajouter_carte(self.distribuer_cartes())
+            joueur1.ajouter_carte(self.distribuer_cartes())
             if len(self.cartes) > 0:
                 joueur2.ajouter_carte(self.distribuer_cartes())
 
