@@ -1,27 +1,3 @@
-#Programmation en Python
-#Votre programme devra permettre de :
-
-#Générer un paquet de 52 cartes différentes.
-
-#Mélanger le paquet de cartes.
-
-#Distribuer les cartes équitablement entre deux joueurs.
-
-#Jouer un tour et déterminer son gagnant.
-
-#Gérer les situations d'égalité.
-
-#Enchaîner les tours de jeu.
-
-#Déterminer le gagnant de la partie.
-
-#L'utilisateur devra pouvoir lancer une partie et suivre son déroulement depuis la console.
-
-#Vous êtes libres de choisir l'organisation de votre programme, à condition de respecter les principes de la programmation 
-# orientée objet.
-
-#Aucune interface graphique n'est demandée.
-
 import random
 
 class Carte:
@@ -92,8 +68,3 @@ class Partie:
         
     def determiner_gagnant(self):
         # Logique pour déterminer le gagnant de la partie
-
-
-print("Bienvenue dans le jeu de cartes !")
-      print("Veuillez entrer le nom du joueur 1 :")
-      print("Veuillez entrer le nom du joueur 2 :")
