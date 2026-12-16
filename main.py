@@ -63,19 +63,19 @@ class Joueur:
     def __init__(self, nom):
         self.nom = nom
         self.paquet_cartes = []
-        self.cartes_tirees = None
+        self.cartes_tiree = None
 
     def tirer_carte(self):
         if len(self.paquet_cartes) > 0:
-            self.cartes_tirees = self.paquet_cartes.pop(0)
-            return self.cartes_tirees
+            self.cartes_tiree = self.paquet_cartes.pop(0)
+            return self.cartes_tiree
         return None
 
     def ajouter_carte(self, carte):
         if carte is not None:
             self.paquet_cartes.append(carte)
     
-    def ajouter_pli(self, cartes):
+    def ajouter_pli(self, liste_cartes):
         for carte in liste_cartes:
             self.paquet_cartes(cartes)
 
@@ -110,7 +110,7 @@ class Partie:
         while self.joueur1.a_des_cartes() and self.joueur2.a_des_cartes() and self.nombre_tours < 1000:
             self.jouer_tour()
 
-        self.derterminer_gagnant()
+        self.determiner_gagnant()
 
     def jouer_tour(self):
         self.nombre_tours += 1
@@ -153,7 +153,7 @@ class Partie:
         print(f"Score : {self.joueur1.nom} = {self.joueur1.nombre_cartes()} | "
               f"{self.joueur2.nom} = {self.joueur2.nombre_cartes()}\n")
 
-    def derterminer_gagnant(self):
+    def determiner_gagnant(self):
         print("=== FIN DE LA PARTIE ===")
         total_cartes = self.joueur1.nombre_cartes() + self.joueur2.nombre_cartes()
         print(f"Vérification du total des cartes : {total_cartes} cartes ( / 52).")
