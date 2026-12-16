@@ -57,3 +57,36 @@ class JeuDeCartes:
             jouer1.ajouter_carte(self.distribuer_cartes())
             if len(self.cartes) > 0:
                 joueur2.ajouter_carte(self.distribuer_cartes())
+
+
+class Joueur:
+    def __init__(self, nom):
+        self.nom = nom
+        self.paquet_cartes = []
+        self.cartes_tirees = None
+
+    def tirer_carte(self):
+        if len(self.paquet_cartes) > 0:
+            self.cartes_tirees = self.paquet_cartes.pop(0)
+            return self.cartes_tirees
+        return None
+
+    def ajouter_carte(self, carte):
+        if carte in not None:
+            self.paquet_cartes.append(carte)
+    
+    def ajouter_pli(self, cartes):
+        for carte in liste_cartes:
+            self.paquet_cartes(cartes)
+
+    def afficher_carte_tiree(self):
+        if self.carte_tiree is not None:
+            print(f"{self.nom} joue : {self.carte_tiree.afficher_carte()}")
+        else:
+            print(f"{self.nom} n'a plus de carte à jouer.")
+
+    def a_des_cartes(self):
+        return len(self.paquet_cartes) > 0
+
+    def nombre_cartes(self):
+        return len(self.paquet_cartes)
