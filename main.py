@@ -100,7 +100,7 @@ class Partie:
         self.tapis = []
         self.nombre_tours = 0
 
-    def commencemant_partie(self):
+    def debut_partie(self):
         print("=== DEBUT DE LA PARTIE ===")
         self.jeu.melanger_cartes()
         self.jeu.distribuer_cartes_joueurs(self.joueur1, self.joueur2)
@@ -108,7 +108,7 @@ class Partie:
               f"{self.joueur2.nom} ({self.joueur2.nombre_cartes()} cartes).\n")
 
         while self.joueur1.a_des_cartes() and self.joueur2.a_des_cartes() and self.nombre_tours < 1000:
-            self.joueur_tour()
+            self.jouer_tour()
 
         self.derterminer_gagnant()
 
@@ -169,4 +169,4 @@ class Partie:
 
 if __name__ == "__main__":
     partie = Partie("Joueur1", "Joueur2")
-    partie.commencemant_partie()
+    partie.debut_partie()
