@@ -165,3 +165,8 @@ class Partie:
         else:
             print("Match nul ! Limite de tours atteinte ou égalité parfaite.")
 
+
+
+if __name__ == "__main__":
+    partie = Partie("Joueur1", "Joueur2")
+    partie.commencemant_partie()
