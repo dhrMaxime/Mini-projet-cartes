@@ -31,4 +31,29 @@ class Carte:
             return 0
 
 
+class JeuDeCartes:
+    def __init__(self):
+        self.cartes = []
+        self.generer_jeu()
 
+    def generer_jeu(self):
+        couleurs = ["Coeur", "Carreau", "Trèfle", "Pique"]
+        self.cartes = []
+        for couleur in couleurs:
+            for valeur in range(1, 14):
+                nouvelle_carte = Carte(couleur, valeur)
+                self.cartes.append(nouvelle_carte)
+
+    def melanger_cartes(self):
+        random.shuffle(self.cartes)
+
+    def distribuer_cartes(self):
+        if len(self.cartes) > 0:
+            return self.cartes.pop()
+        return None
+
+    def distribuer_cartes_joueurs(self, joueur1, joueur2):
+        while len(self.cartes) > 0:
+            jouer1.ajouter_carte(self.distribuer_cartes())
+            if len(self.cartes) > 0:
+                joueur2.ajouter_carte(self.distribuer_cartes())
