@@ -69,6 +69,7 @@ class Joueur:
         if len(self.paquet_cartes) > 0:
             self.cartes_tiree = self.paquet_cartes.pop(0)
             return self.cartes_tiree
+        self.cartes_tiree = None
         return None
 
     def ajouter_carte(self, carte):
@@ -77,11 +78,11 @@ class Joueur:
     
     def ajouter_pli(self, liste_cartes):
         for carte in liste_cartes:
-            self.paquet_cartes(cartes)
+            self.ajouter_carte(carte)
 
     def afficher_carte_tiree(self):
-        if self.carte_tiree is not None:
-            print(f"{self.nom} joue : {self.carte_tiree.afficher_carte()}")
+        if self.cartes_tiree is not None:
+            print(f"{self.nom} joue : {self.cartes_tiree.afficher_carte()}")
         else:
             print(f"{self.nom} n'a plus de carte à jouer.")
 
@@ -122,9 +123,9 @@ class Partie:
             if not self.joueur1.a_des_cartes() or not self.joueur2.a_des_cartes():
                 print("Un joueur n'a plus assez de cartes pour départager l'égalité dans ce tour.")
                 if self.joueur1.a_des_cartes():
-                    self.joueur1.ajouter_cartes(self.tapis)
+                    self.joueur1.ajouter_pli(self.tapis)
                 else:
-                    self.joueur2.ajouter_cartes(self.tapis)
+                    self.joueur2.ajouter_pli(self.tapis)
                 self.tapis = []
                 break
 
