@@ -222,6 +222,7 @@ class Partie:
             f"(main: {len(self.joueur1.paquet_cartes)}, tas: {len(self.joueur1.tas_gagne)}) | "
             f"{self.joueur2.nom} = {self.joueur2.nombre_cartes()} "
             f"(main: {len(self.joueur2.paquet_cartes)}, tas: {len(self.joueur2.tas_gagne)})\n")
+        return True  # Indique que le tour s'est terminé normalement
 
     def determiner_gagnant(self):
         """Vérifie la conservation des 52 cartes et affiche le vainqueur de la partie."""
