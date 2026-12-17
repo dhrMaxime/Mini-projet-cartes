@@ -13,19 +13,27 @@ class Carte:
 
     def afficher_carte(self):
         
+        """Retourne une chaîne de caractères lisible représentant la carte (ex: 'As de Coeur')"""
         nom_cartes_spéciaux = {
             1: "As",
             11: "Valet",
             12: "Dame",
             13: "Roi",
         }
-        
+
         # Utilise le nom spécial si la valeur est dans le dictionnaire, sinon convertit le chiffre en texte
         nom_valeur = nom_cartes_spéciaux.get(self.valeur, str(self.valeur))
         return f"{nom_valeur} de {self.couleur}"
         
 
     def comparer_carte(self, autre_carte):
+        """
+        Compare la force de la carte actuelle avec une autre carte
+        Retourne :
+         1 si la carte actuelle gagne,
+        -1 si l'autre carte gagne,
+         0 en cas d'égalité
+        """
         if self.carte_force() > autre_carte.carte_force():
             return 1
         elif self.carte_force() < autre_carte.carte_force():
@@ -37,10 +45,12 @@ class Carte:
 
 class JeuDeCartes:
     def __init__(self):
+        """Initialise un paquet vide puis génère immédiatement les 52 cartes"""
         self.cartes = []
         self.generer_jeu()
 
     def generer_jeu(self):
+        """Génère les 52 cartes uniques (4 couleurs x 13 valeurs)"""
         couleurs = ["Coeur", "Carreau", "Trèfle", "Pique"]
         self.cartes = []
         for couleur in couleurs:
@@ -52,6 +62,7 @@ class JeuDeCartes:
         random.shuffle(self.cartes)
 
     def distribuer_cartes(self):
+        """Retire et retourne une carte du paquet, ou None si le paquet est vide."""
         if len(self.cartes) > 0:
             return self.cartes.pop()
         return None
@@ -65,6 +76,12 @@ class JeuDeCartes:
 
 
 class Joueur:
+    """
+    Représente un joueur et gère ses cartes à l'aide de deux piles :
+    - paquet_cartes : la main principale (pioche)
+    - tas_gagne : les plis remportés (défausse), mélangés et recyclés quand la main est vide
+    """
+
     def __init__(self, nom):
         self.nom = nom
         self.paquet_cartes = []     # Main principale dans laquelle le joueur pioche
@@ -94,11 +111,13 @@ class Joueur:
             self.paquet_cartes.append(carte)
     
     def ajouter_pli(self, liste_cartes):
+        """Ajoute l'ensemble des cartes d'un pli remporté dans le tas gagné"""
         for carte in liste_cartes:
             if carte is not None:
                 self.tas_gagne.append(carte)    
 
     def afficher_carte_tiree(self):
+        """Affiche dans la console la dernière carte jouée par le joueur."""
         if self.cartes_tiree is not None:
             print(f"{self.nom} joue : {self.cartes_tiree.afficher_carte()}")
         else:
@@ -113,6 +132,8 @@ class Joueur:
 
 
 class Partie:
+    """Déroulement complet d'une partie de bataille entre deux joueurs"""
+
     def __init__(self, nom_joueur1, nom_joueur2):
         self.joueur1 = Joueur(nom_joueur1)
         self.joueur2 = Joueur(nom_joueur2)
@@ -121,6 +142,7 @@ class Partie:
         self.nombre_tours = 0
 
     def debut_partie(self):
+        """Mélange le jeu, distribue les cartes et enchaîne les tours jusqu'à ce qu'un joueur perde"""
         print("=== DEBUT DE LA PARTIE ===")
         self.jeu.melanger_cartes()
         self.jeu.distribuer_cartes_joueurs(self.joueur1, self.joueur2)
