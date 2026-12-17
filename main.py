@@ -1,5 +1,6 @@
 import random
 
+
 class Carte:
     def __init__(self, couleur, valeur):
         self.couleur = couleur
@@ -18,6 +19,8 @@ class Carte:
             12: "Dame",
             13: "Roi",
         }
+        
+        # Utilise le nom spécial si la valeur est dans le dictionnaire, sinon convertit le chiffre en texte
         nom_valeur = nom_cartes_spéciaux.get(self.valeur, str(self.valeur))
         return f"{nom_valeur} de {self.couleur}"
         
@@ -31,6 +34,7 @@ class Carte:
             return 0
 
 
+
 class JeuDeCartes:
     def __init__(self):
         self.cartes = []
@@ -40,7 +44,7 @@ class JeuDeCartes:
         couleurs = ["Coeur", "Carreau", "Trèfle", "Pique"]
         self.cartes = []
         for couleur in couleurs:
-            for valeur in range(1, 14):
+            for valeur in range(1, 14):     # De 1 (As) à 13 (Roi) inclus
                 nouvelle_carte = Carte(couleur, valeur)
                 self.cartes.append(nouvelle_carte)
 
@@ -59,11 +63,12 @@ class JeuDeCartes:
                 joueur2.ajouter_carte(self.distribuer_cartes())
 
 
+
 class Joueur:
     def __init__(self, nom):
         self.nom = nom
-        self.paquet_cartes = []
-        self.tas_gagne = []
+        self.paquet_cartes = []     # Main principale dans laquelle le joueur pioche
+        self.tas_gagne = []         # Tas des cartes remportées en attente d'être recyclé
         self.cartes_tiree = None
 
     def recycler_tas(self):
@@ -106,12 +111,13 @@ class Joueur:
         return len(self.paquet_cartes) + len(self.tas_gagne)
 
 
+
 class Partie:
     def __init__(self, nom_joueur1, nom_joueur2):
         self.joueur1 = Joueur(nom_joueur1)
         self.joueur2 = Joueur(nom_joueur2)
         self.jeu = JeuDeCartes()
-        self.tapis = []
+        self.tapis = []         # Zone temporaire stockant les cartes posées durant le tour
         self.nombre_tours = 0
 
     def debut_partie(self):
@@ -121,6 +127,7 @@ class Partie:
         print(f"Distribution terminée : {self.joueur1.nom} ({self.joueur1.nombre_cartes()} cartes) vs "
               f"{self.joueur2.nom} ({self.joueur2.nombre_cartes()} cartes).\n")
 
+        # Boucle principale : continue tant que les deux joueurs ont des cartes
         while self.joueur1.a_des_cartes() and self.joueur2.a_des_cartes():
             self.jouer_tour()
 
@@ -128,11 +135,13 @@ class Partie:
 
     def jouer_tour(self):
         self.nombre_tours += 1
-        self.tapis = []
+        self.tapis = [] # Réinitialise le tapis au début de chaque tour
         print(f"=== Tour {self.nombre_tours} ===")
 
         egalite = True
         while egalite:
+            # Cas limite : si un joueur n'a plus aucune carte pour départager une égalité,
+            # l'adversaire récupère le tapis afin de conserver les 52 cartes en jeu.
             if not self.joueur1.a_des_cartes() or not self.joueur2.a_des_cartes():
                 print("Un joueur n'a plus assez de cartes pour départager l'égalité dans ce tour.")
                 if self.joueur1.a_des_cartes():
@@ -142,6 +151,7 @@ class Partie:
                 self.tapis = []
                 break
 
+            # Chaque joueur tire une carte et la pose sur le tapis
             carte1 = self.joueur1.tirer_carte()
             carte2 = self.joueur2.tirer_carte()
             self.tapis.append(carte1)
@@ -150,6 +160,7 @@ class Partie:
             self.joueur1.afficher_carte_tiree()
             self.joueur2.afficher_carte_tiree()
 
+            # Comparaison des deux cartes posées
             resultat = carte1.comparer_carte(carte2)
 
             if resultat == 1:
@@ -161,14 +172,17 @@ class Partie:
                 self.joueur2.ajouter_pli(self.tapis)
                 egalite = False
             else:
+                # En cas d'égalité la boucle continue et les nouvelles cartes s'ajoutent au tapis
                 print("-> ÉGALITÉ ! Bataille : chaque joueur retire une carte...")
 
+        # Affichage du bilan des cartes (total et main et tas gagné) à la fin du tour
         print(f"Score : {self.joueur1.nom} = {self.joueur1.nombre_cartes()} "
             f"(main: {len(self.joueur1.paquet_cartes)}, tas: {len(self.joueur1.tas_gagne)}) | "
             f"{self.joueur2.nom} = {self.joueur2.nombre_cartes()} "
             f"(main: {len(self.joueur2.paquet_cartes)}, tas: {len(self.joueur2.tas_gagne)})\n")
 
     def determiner_gagnant(self):
+        """Vérifie la conservation des 52 cartes et affiche le vainqueur de la partie."""
         print("=== FIN DE LA PARTIE ===")
         total_cartes = self.joueur1.nombre_cartes() + self.joueur2.nombre_cartes()
         print(f"Vérification du total des cartes : {total_cartes} cartes ( / 52).")
@@ -180,7 +194,7 @@ class Partie:
         
 
 
-
+# Point d'entrée du programme
 if __name__ == "__main__":
     partie = Partie("Joueur1", "Joueur2")
     partie.debut_partie()
