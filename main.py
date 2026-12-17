@@ -140,6 +140,7 @@ class Partie:
         self.jeu = JeuDeCartes()
         self.tapis = []         # Zone temporaire stockant les cartes posées durant le tour
         self.nombre_tours = 0
+        self.mode_auto = False
 
     def debut_partie(self):
         """Mélange le jeu, distribue les cartes et enchaîne les tours jusqu'à ce qu'un joueur perde"""
@@ -151,7 +152,19 @@ class Partie:
 
         # Boucle principale : continue tant que les deux joueurs ont des cartes
         while self.joueur1.a_des_cartes() and self.joueur2.a_des_cartes():
-            self.jouer_tour()
+            if not self.mode_auto:
+                choix = input("Entrée = tour suivant | 'a' = mode auto | 'q' = quitter : ")
+                if choix.lower() == "a":
+                    self.mode_auto = True
+                elif choix.lower() == "q":
+                    print("Partie interrompue par l'utilisateur.")
+                    return  # Arrête immédiatement la partie
+
+            # Si l'utilisateur a quitté pendant une égalité dans jouer_tour(), on arrête aussi
+            continuer = self.jouer_tour()
+            if not continuer:
+                print("Partie interrompue par l'utilisateur.")
+                return
 
         self.determiner_gagnant()
 
@@ -196,6 +209,13 @@ class Partie:
             else:
                 # En cas d'égalité la boucle continue et les nouvelles cartes s'ajoutent au tapis
                 print("-> ÉGALITÉ ! Bataille : chaque joueur retire une carte...")
+                # Pause pendant la bataille avec possibilité d'auto ou de quitter
+                if not self.mode_auto:
+                    choix = input("Entrée = tirer la carte de bataille | 'a' = mode auto | 'q' = quitter : ")
+                    if choix.lower() == "a":
+                        self.mode_auto = True
+                    elif choix.lower() == "q":
+                        return False  # Préviens debut_partie() d'arrêter tout
 
         # Affichage du bilan des cartes (total et main et tas gagné) à la fin du tour
         print(f"Score : {self.joueur1.nom} = {self.joueur1.nombre_cartes()} "
